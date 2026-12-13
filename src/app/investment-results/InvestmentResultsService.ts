@@ -1,11 +1,12 @@
 import { Injectable } from '@angular/core';
 import { InvestmentInputModel } from '../investment-input/investment-input.model';
+import { InvestmentResultModel } from './investment-results.model';
 
 @Injectable({ providedIn: 'root' })
 export class InvestmentResultsService {
   calculateInvestmentResults(data: InvestmentInputModel) {
     const { initialInvestment, annualInvestment, expectedReturn, duration } = data;
-    const annualData = [];
+    const annualData: InvestmentResultModel[] = [];
     let investmentValue = initialInvestment;
 
     for (let i = 0; i < duration; i++) {
