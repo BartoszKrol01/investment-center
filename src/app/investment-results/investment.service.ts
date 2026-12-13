@@ -1,10 +1,12 @@
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { InvestmentInputModel } from '../investment-input/investment-input.model';
 import { InvestmentResultModel } from './investment-results.model';
 
 @Injectable({ providedIn: 'root' })
 export class InvestmentService {
-  calculateInvestmentResults(data: InvestmentInputModel) {
+  results = signal<InvestmentResultModel[] | undefined>(undefined);
+
+  calculateInvestmentResults(data: InvestmentInputModel): void {
     const { initialInvestment, annualInvestment, expectedReturn, duration } = data;
     const annualData: InvestmentResultModel[] = [];
     let investmentValue = initialInvestment;
@@ -24,6 +26,6 @@ export class InvestmentService {
       });
     }
 
-    return annualData;
+    this.results.set(annualData);
   }
 }

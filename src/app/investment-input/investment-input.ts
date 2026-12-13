@@ -1,6 +1,6 @@
-import { Component, output, signal } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { InvestmentInputModel } from './investment-input.model';
+import { InvestmentService } from '../investment-results/investment.service';
 
 @Component({
   imports: [FormsModule],
@@ -13,15 +13,16 @@ export class InvestmentInput {
   enteredAnnualInvestment = signal('200');
   enteredExpectedReturn = signal('5');
   enteredDuration = signal('10');
-  calculate = output<InvestmentInputModel>()
+
+  constructor(private investmentService: InvestmentService) {}
 
   onSubmit() {
-    this.calculate.emit({
+    this.investmentService.calculateInvestmentResults({
       initialInvestment: +this.enteredInitialInvestment(),
       annualInvestment: +this.enteredAnnualInvestment(),
       expectedReturn: +this.enteredExpectedReturn(),
-      duration: +this.enteredDuration()
-    })
+      duration: +this.enteredDuration(),
+    });
     this.enteredInitialInvestment.set('10000');
     this.enteredAnnualInvestment.set('200');
     this.enteredExpectedReturn.set('5');
