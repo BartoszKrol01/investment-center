@@ -22,5 +22,9 @@ export class InvestmentInput {
       expectedReturn: +this.enteredExpectedReturn(),
       duration: +this.enteredDuration()
     })
+    this.enteredInitialInvestment.set('10000');
+    this.enteredAnnualInvestment.set('200');
+    this.enteredExpectedReturn.set('5');
+    this.enteredDuration.set('10');
   }
 }
