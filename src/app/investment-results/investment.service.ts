@@ -3,7 +3,7 @@ import { InvestmentInputModel } from '../investment-input/investment-input.model
 import { InvestmentResultModel } from './investment-results.model';
 
 @Injectable({ providedIn: 'root' })
-export class InvestmentResultsService {
+export class InvestmentService {
   calculateInvestmentResults(data: InvestmentInputModel) {
     const { initialInvestment, annualInvestment, expectedReturn, duration } = data;
     const annualData: InvestmentResultModel[] = [];

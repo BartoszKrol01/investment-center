@@ -1,7 +1,7 @@
 import { Component, signal } from '@angular/core';
 import { Header } from './header/header';
 import { InvestmentInput } from './investment-input/investment-input';
-import { InvestmentResultsService } from './investment-results/InvestmentResultsService';
+import { InvestmentService } from './investment-results/investment.service';
 import { InvestmentInputModel } from './investment-input/investment-input.model';
 import { InvestmentResultsComponent } from './investment-results/investment-results';
 import { InvestmentResultModel } from './investment-results/investment-results.model';
@@ -14,9 +14,9 @@ import { InvestmentResultModel } from './investment-results/investment-results.m
 export class App {
   results = signal<InvestmentResultModel[] | undefined>(undefined);
 
-  constructor(private investmentResultsService: InvestmentResultsService) {}
+  constructor(private investmentService: InvestmentService) {}
 
   onCalculate(investmentInput: InvestmentInputModel) {
-    this.results.set(this.investmentResultsService.calculateInvestmentResults(investmentInput));
+    this.results.set(this.investmentService.calculateInvestmentResults(investmentInput));
   }
 }
