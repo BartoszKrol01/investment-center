@@ -1,19 +1,19 @@
 import { Component, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { UserInputModel } from './user-input.model';
+import { InvestmentInputModel } from './investment-input.model';
 
 @Component({
   imports: [FormsModule],
-  selector: 'app-user-input',
-  styleUrl: './user-input.css',
-  templateUrl: './user-input.html',
+  selector: 'app-investment-input',
+  styleUrl: './investment-input.css',
+  templateUrl: './investment-input.html',
 })
-export class UserInput {
+export class InvestmentInput {
   enteredInitialInvestment = signal('10000');
   enteredAnnualInvestment = signal('200');
   enteredExpectedReturn = signal('5');
   enteredDuration = signal('10');
-  calculate = output<UserInputModel>()
+  calculate = output<InvestmentInputModel>()
 
   onSubmit() {
     this.calculate.emit({

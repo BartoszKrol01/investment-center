@@ -1,4 +1,4 @@
-export interface UserInputModel {
+export interface InvestmentInputModel {
   initialInvestment: number;
   annualInvestment: number;
   expectedReturn: number;

@@ -1,19 +1,19 @@
 import { Component } from '@angular/core';
 import { Header } from './header/header';
-import { UserInput } from './user-input/user-input';
+import { InvestmentInput } from './investment-input/investment-input';
 import { InvestmentResultsService } from './investment-results/InvestmentResultsService';
-import { UserInputModel } from './user-input/user-input.model';
+import { InvestmentInputModel } from './investment-input/investment-input.model';
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.html',
-  imports: [Header, UserInput],
+  imports: [Header, InvestmentInput],
 })
 export class App {
 
   constructor(private investmentResultsService: InvestmentResultsService) {}
 
-  onCalculate(userInput: UserInputModel) {
-    console.log(this.investmentResultsService.calculateInvestmentResults(userInput));
+  onCalculate(investmentInput: InvestmentInputModel) {
+    console.log(this.investmentResultsService.calculateInvestmentResults(investmentInput));
   }
 }
